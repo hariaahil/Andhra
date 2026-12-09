@@ -16,3 +16,10 @@
 .checkout-content{padding:15px 10px 185px}.checkout-panel{padding:17px 15px}.checkout-panel h2{font-size:19px}.checkout-row{font-size:14px}.payment-option{font-size:16px;padding:13px}.checkout-bottom{padding:12px 13px max(20px,env(safe-area-inset-bottom));gap:10px}.checkout-bottom button{width:45%;min-height:54px;font-size:17px}.checkout-bottom small{font-size:10px}.total-bill{font-size:18px}.bottom-sheet{padding:22px 16px 30px}
 }
 @media(min-width:641px) and (max-width:1050px){.hero{min-height:560px;padding:50px 35px}.hero-biryani{height:340px}.hero-small{width:120px;height:120px}.quick-order-strip{padding:22px 35px}.order-menu{padding-left:22px;padding-right:22px}}
+
+@media(min-width:681px){
+ .special-card:nth-child(3),.special-card:nth-child(4){grid-column:1/-1;height:370px}
+}
+@media(max-width:680px){
+ .special-card:nth-child(3),.special-card:nth-child(4){grid-column:1/-1;height:230px}
+}
