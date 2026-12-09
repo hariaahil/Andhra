@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff">
+<title>Order Online | Andhra Deluxe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./order.css"><script src="./order.js" defer></script>
+</head>
+<body class="order-body">
+<header class="order-header">
+  <a class="back-home" href="./index.html" id="backHome" aria-label="Back to restaurant website">‹</a>
+  <a class="order-brand" href="./index.html"><span class="order-brand-mark">AD</span><span>Andhra Deluxe<small>ORDER ONLINE</small></span></a>
+  <button class="header-cart" id="headerCart" aria-label="Open basket">🛍 <b id="headerCount">0</b></button>
+</header>
+
+<main>
+  <section class="view active" id="menuView">
+    <div class="store-container">
+      <div class="store-banner">
+        <img src="https://simplysouthindia.web.app/images/Gallery/simply-south-menu-item-2.jpg" alt="South Indian food spread">
+        <div class="store-banner-copy"><span>WELCOME TO</span><h1>ANDHRA DELUXE</h1><p>Andhra favourites, prepared with flavour.</p></div>
+      </div>
+      <div class="service-select" aria-label="Choose order type">
+        <button class="service-option selected" data-service="Delivery"><span class="service-icon">♧</span><span><b>Delivery</b><small id="deliverySub">Check availability</small></span></button>
+        <button class="service-option" data-service="Pickup"><span class="service-icon">♟</span><span><b>Pickup</b><small id="pickupSub">Choose a time</small></span></button>
+        <button class="schedule-shortcut" id="openSchedule"><span>◷</span><span><b>Schedule</b><small id="scheduleSummary">Select a time</small></span></button>
+      </div>
+      <div class="store-info">
+        <span><b>ⓘ</b> Delivery coverage, minimum order and fees will be confirmed when configured.</span>
+        <span class="store-demo-label">DEMO ORDERING</span>
+      </div>
+      <div class="menu-toolbar">
+        <div class="menu-search"><span>⌕</span><input id="dishSearch" type="search" placeholder="Search dishes" aria-label="Search dishes"></div>
+        <span class="menu-label">OUR MENU</span>
+      </div>
+      <nav class="category-strip" id="categoryStrip" aria-label="Menu categories">
+        <button class="category-tab active" data-category="All">All items</button>
+        <button class="category-tab" data-category="Starters" id="starters">Starters</button>
+        <button class="category-tab" data-category="Curries">Curries</button>
+        <button class="category-tab" data-category="Biryanis" id="biryanis">Biryanis</button>
+        <button class="category-tab" data-category="Tiffins" id="tiffins">Tiffin items</button>
+        <button class="category-tab" data-category="Breads">Breads & sides</button>
+        <button class="category-tab" data-category="Drinks">Drinks</button>
+      </nav>
+      <div class="menu-results" id="menuResults"></div>
+    </div>
+  </section>
+
+  <section class="view" id="basketView">
+    <div class="store-container">
+      <div class="subpage-heading"><button class="round-back" data-go="menuView" aria-label="Back to menu">‹</button><h1>Your basket</h1></div>
+      <div class="service-select basket-service">
+        <button class="service-option selected" data-service="Delivery"><span class="service-icon">♧</span><span><b>Delivery</b><small id="basketDeliverySub">Check availability</small></span></button>
+        <button class="service-option" data-service="Pickup"><span class="service-icon">♟</span><span><b>Pickup</b><small id="basketPickupSub">Choose a time</small></span></button>
+      </div>
+      <div class="basket-items" id="basketItems"></div>
+      <button class="add-more" data-go="menuView">⊕ &nbsp; Add item</button>
+      <div class="basket-summary">
+        <div class="summary-note"><span>ⓘ</span><div><b>Order charges</b><small>Delivery, service and packaging charges are not configured in this demo.</small></div></div>
+        <div class="summary-row"><span>Subtotal</span><b id="basketSubtotal">£0.00</b></div>
+        <div class="summary-row"><span>Fees</span><b>To be confirmed</b></div>
+        <div class="summary-row total"><span>Estimated total</span><b id="basketTotal">£0.00</b></div>
+        <button class="primary-action full" id="toCheckout">Go to checkout</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="checkoutView">
+    <div class="store-container">
+      <div class="subpage-heading"><button class="round-back" data-go="basketView" aria-label="Back to basket">‹</button><h1>Checkout</h1></div>
+      <div class="service-select checkout-service">
+        <button class="service-option selected" data-service="Delivery"><span class="service-icon">♧</span><span><b>Delivery</b></span></button>
+        <button class="service-option" data-service="Pickup"><span class="service-icon">♟</span><span><b>Pickup</b></span></button>
+      </div>
+      <section class="checkout-section">
+        <h2>Order details</h2>
+        <button class="detail-row" id="editAddress"><span class="detail-icon">♙</span><span><b id="addressTitle">Add address</b><small id="addressSummary">Name, phone and delivery address</small></span><strong>›</strong></button>
+        <button class="detail-row" id="editPostcode"><span class="detail-icon">◎</span><span><b id="postcodeTitle">Add postcode</b><small id="postcodeSummary">Required to check delivery coverage</small></span><strong>›</strong></button>
+        <button class="detail-row" id="editNotes"><span class="detail-icon">▤</span><span><b>Order notes</b><small id="notesSummary">Add instructions for the kitchen</small></span><strong>›</strong></button>
+      </section>
+      <section class="checkout-section estimate-section">
+        <h2><span id="serviceEstimateLabel">Delivery</span> estimate <small id="estimateText">Choose ASAP or a scheduled time</small></h2>
+        <div class="estimate-options">
+          <button class="estimate-card active" id="asapOption"><span>◷</span><b>ASAP</b><small>Availability to be connected</small></button>
+          <button class="estimate-card" id="scheduleOption"><span>▦</span><b>Schedule</b><small id="scheduleCardText">Choose date and time</small></button>
+        </div>
+      </section>
+      <section class="checkout-section voucher-section">
+        <h2>Vouchers & discounts</h2>
+        <div class="voucher-row"><span>％</span><b>Enter a voucher code</b><button id="toggleVoucher">＋</button></div>
+        <div class="voucher-input" id="voucherInput" hidden><input id="voucherCode" placeholder="Voucher code"><button id="applyVoucher">Apply</button></div>
+        <small id="voucherMessage">Voucher validation will be enabled with the ordering backend.</small>
+      </section>
+      <section class="checkout-section donation-section">
+        <h2>Donate the change</h2>
+        <label class="donation-choice"><input type="checkbox" id="donateChange"><span>Round up my order for a good cause (demo option).</span></label>
+      </section>
+      <section class="checkout-section payment-section">
+        <h2>How would you like to pay?</h2>
+        <span class="secure-tag">DEMO ONLY · NO PAYMENT WILL BE TAKEN</span>
+        <label class="payment-choice"><input type="radio" name="payment" value="Card" checked><span class="payment-logo">▭</span><b>Card</b></label>
+        <label class="payment-choice"><input type="radio" name="payment" value="Google Pay"><span class="payment-logo google">G</span><b>Google Pay</b></label>
+      </section>
+      <div class="checkout-bottom">
+        <button class="summary-trigger" id="showSummary"><span>Order summary</span><b id="checkoutTotal">£0.00</b>⌃</button>
+        <button class="primary-action full" id="placeDemoOrder">Proceed (demo)</button>
+        <small>No order will be sent and no payment will be charged in this preview.</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="confirmationView">
+    <div class="store-container confirmation-panel">
+      <div class="success-mark">✓</div><p class="overline">DEMO CHECKOUT</p><h1>Order journey preview</h1>
+      <p>Your basket and checkout details were reviewed locally. This preview has not sent an order to a restaurant or charged a payment method.</p>
+      <div class="confirmation-summary" id="confirmationSummary"></div>
+      <button class="primary-action full" data-go="menuView">Return to menu</button>
+      <a class="back-link" href="./index.html">Back to Andhra Deluxe homepage</a>
+    </div>
+  </section>
+</main>
+
+<div class="menu-cart-bar" id="menuCartBar" hidden><div><b id="barCount">0 items</b><small id="barSubtotal">£0.00</small></div><button id="viewBasket">View basket <span>→</span></button></div>
+
+<div class="modal-screen" id="addressModal" aria-hidden="true">
+  <div class="sheet">
+    <div class="sheet-heading"><h2 id="addressModalTitle">Add address</h2><button data-close="addressModal" aria-label="Close">×</button></div>
+    <form id="addressForm" class="address-grid">
+      <label>First name *<input id="firstName" required autocomplete="given-name"></label>
+      <label>Last name *<input id="lastName" required autocomplete="family-name"></label>
+      <label>Email *<input id="email" type="email" required autocomplete="email"></label>
+      <label>Phone number *<input id="phone" type="tel" required autocomplete="tel"></label>
+      <label>Postcode *<input id="postcode" required autocomplete="postal-code" placeholder="Postcode"></label>
+      <label>Door / flat / building<input id="building" autocomplete="address-line1"></label>
+      <label>Street *<input id="street" required autocomplete="street-address"></label>
+      <label>City *<input id="city" required autocomplete="address-level2"></label>
+      <fieldset class="address-type"><label><input type="radio" name="addressType" value="Home" checked> Home</label><label><input type="radio" name="addressType" value="Office"> Office</label><label><input type="radio" name="addressType" value="Other"> Other</label></fieldset>
+      <button class="primary-action full" type="submit">Done</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal-screen" id="scheduleModal" aria-hidden="true">
+  <div class="sheet">
+    <div class="sheet-heading"><h2>Schedule your order</h2><button data-close="scheduleModal" aria-label="Close">×</button></div>
+    <div class="schedule-days"><button class="active" data-day="Today">Today</button><button data-day="Tomorrow">Tomorrow</button><button data-day="Later">Choose date</button></div>
+    <div class="schedule-slots" id="scheduleSlots">
+      <label><input type="radio" name="slot" value="12:00 PM – 12:15 PM" checked><span>12:00 PM – 12:15 PM</span></label>
+      <label><input type="radio" name="slot" value="12:15 PM – 12:30 PM"><span>12:15 PM – 12:30 PM</span></label>
+      <label><input type="radio" name="slot" value="12:30 PM – 12:45 PM"><span>12:30 PM – 12:45 PM</span></label>
+      <label><input type="radio" name="slot" value="12:45 PM – 1:00 PM"><span>12:45 PM – 1:00 PM</span></label>
+    </div>
+    <div class="sheet-actions"><button class="secondary-action" data-close="scheduleModal">Cancel</button><button class="primary-action" id="confirmSchedule">Schedule</button></div>
+    <small class="demo-note">These are sample slots for layout preview, not live restaurant availability.</small>
+  </div>
+</div>
+
+<div class="modal-screen" id="summaryModal" aria-hidden="true">
+  <div class="sheet">
+    <div class="sheet-heading"><h2>Order summary</h2><button data-close="summaryModal" aria-label="Close">×</button></div>
+    <div id="summaryItems" class="summary-items"></div>
+    <div class="summary-row"><span>Subtotal</span><b id="summarySubtotal">£0.00</b></div>
+    <div class="summary-row"><span>Delivery / service fees</span><b>To be confirmed</b></div>
+    <div class="summary-row total"><span>Total</span><b id="summaryTotal">£0.00</b></div>
+  </div>
+</div>
+
+<div class="modal-screen" id="notesModal" aria-hidden="true">
+  <div class="sheet">
+    <div class="sheet-heading"><h2>Order notes</h2><button data-close="notesModal" aria-label="Close">×</button></div>
+    <label class="notes-label">Instructions for the kitchen<textarea id="orderNotes" rows="4" placeholder="Any special instructions?"></textarea></label>
+    <button class="primary-action full" id="saveNotes">Save notes</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
