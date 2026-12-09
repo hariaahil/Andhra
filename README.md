@@ -4,6 +4,7 @@ This branch rebuilds the Andhra Deluxe website around the visual structure and c
 
 ## Pages
 - `index.html`: promotional restaurant homepage with brand header, hero food collage, special menu cards, gallery carousel, reviews placeholder, feedback CTA and detailed footer.
+- `policies.html`: demonstration privacy, terms and allergen information pages.
 - `order.html`: dedicated ordering storefront with pickup/delivery request, schedule selection, category navigation, photo-led food cards, item customisation and basket.
 - Checkout is a dedicated full-screen view within `order.html`, with customer details, voucher area, payment method choices and a sticky Proceed action.
 
