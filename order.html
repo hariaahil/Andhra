@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff"><title>Order Online | Andhra Deluxe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./order.css"><script src="./order.js" defer></script>
+</head>
+<body>
+<header class="order-header"><a class="back-link" href="./index.html" aria-label="Back to homepage">‹</a><a class="order-brand" href="./index.html">Andhra Deluxe <small>NOTTINGHAM</small></a><button class="order-menu-button" id="orderMenuButton" aria-label="Open order menu">☰</button></header>
+<div class="order-menu-panel" id="orderMenuPanel"><a href="./index.html">Restaurant homepage</a><a href="#menu">Order now</a><button id="openBasketFromMenu">Cart <span id="menuCartCount">0</span></button></div>
+<main>
+<div class="store-view" id="storeView">
+<section class="store-intro">
+<img class="store-banner" src="https://images.pexels.com/photos/16020573/pexels-photo-16020573.jpeg?auto=compress&cs=tinysrgb&w=1500" alt="Biryani food banner">
+<div class="store-title-row"><div class="store-logo">AD</div><div><h1>Andhra Deluxe</h1><p>Andhra &amp; South Indian Kitchen</p></div></div>
+<div class="fulfilment-switch" role="group" aria-label="Choose collection or delivery">
+<button type="button" class="fulfilment active" data-fulfilment="Pickup">↗ <span>Pickup</span></button><button type="button" class="fulfilment" data-fulfilment="Delivery">⌖ <span>Delivery</span></button>
+<button type="button" class="schedule-button" id="openSchedule">◷ <span>Schedule<br><small>Choose date &amp; time</small></span></button></div>
+</section>
+<section class="store-facts"><div><strong>—</strong><span>Rating</span></div><div><strong>To confirm</strong><span>Minimum order</span></div><div><strong>—</strong><span>Delivery distance</span></div><button type="button" id="storeInfoButton" aria-label="Restaurant information">i</button></section>
+<div class="store-notice" id="fulfilmentNotice">Pickup requests can be prepared in this demo. Final availability is confirmed by the restaurant.</div>
+<div class="store-promo"><span class="promo-icon">%</span><b>Order direct from Andhra Deluxe</b><span>Browse the menu and choose pickup or delivery request.</span></div>
+<div class="order-now-heading"><span>ORDER NOW</span><a href="#menu">Browse dishes ↓</a></div>
+<section class="menu-area" id="menu"><div class="category-bar" id="categoryBar" aria-label="Menu categories"></div><div class="menu-list" id="menuList" aria-live="polite"></div>
+<p class="menu-disclaimer">Menu and prices are demo data based on publicly listed items. Final availability, price, ingredients and allergen details must be confirmed by the restaurant.</p></section>
+</div>
+
+<section class="checkout-view" id="checkoutView" hidden>
+<div class="checkout-title"><button type="button" id="backToStore">‹</button><h1>Checkout</h1><span></span></div>
+<div class="checkout-content">
+<section class="checkout-section"><h2>Your details</h2><div class="form-grid">
+<label>Full name<input id="customerName" autocomplete="name" placeholder="Enter your name" required></label>
+<label>Phone number<input id="customerPhone" type="tel" autocomplete="tel" placeholder="Enter phone number" required></label>
+<label class="address-field" id="addressField" hidden>Delivery address<textarea id="customerAddress" autocomplete="street-address" placeholder="Enter delivery address"></textarea></label>
+<label class="address-field" id="postcodeField" hidden>Postcode<input id="customerPostcode" autocomplete="postal-code" placeholder="Postcode"></label>
+</div><p class="small-note">Contact information is for this demo only. No order will be sent.</p></section>
+<section class="checkout-section"><h2>Order type &amp; schedule</h2><div class="checkout-fulfilment" id="checkoutFulfilment"></div><div class="schedule-summary" id="scheduleSummary">As soon as possible · Subject to restaurant confirmation</div></section>
+<section class="checkout-section"><h2>Vouchers &amp; discounts</h2><button class="voucher-row" type="button" id="voucherToggle">▧ <span>Add voucher discounts</span><b>＋</b></button><div class="voucher-entry" id="voucherEntry" hidden><input id="voucherCode" placeholder="Enter voucher code"><button type="button" id="applyVoucher">Apply</button><small>Voucher validation is not connected in this demo.</small></div></section>
+<section class="checkout-section donation-section"><h2>Donate the change</h2><label><input type="checkbox" disabled><span>Donation option will be available when a charity partner is confirmed.</span></label></section>
+<section class="checkout-section payment-section"><div class="payment-heading"><h2>How would you like to pay?</h2><span>🔒 Demo only</span></div>
+<div class="payment-options" id="paymentOptions">
+<label class="payment-option"><input type="radio" name="payment" value="Card" checked><span class="pay-icon">▣</span><span>Card</span></label>
+<label class="payment-option"><input type="radio" name="payment" value="Cash"><span class="pay-icon">£</span><span>Cash pay</span></label>
+<label class="payment-option"><input type="radio" name="payment" value="Google Pay"><span class="pay-icon google">G</span><span>Google Pay</span></label>
+<label class="payment-option"><input type="radio" name="payment" value="Wallet"><span class="pay-icon">▰</span><span>Wallet</span></label></div>
+<button class="saved-card-row" type="button" id="savedCardsButton">＋ <span>Saved cards</span><b>›</b></button><p class="small-note">Payment providers are not connected. Selecting a method does not charge you.</p></section>
+<section class="bill-section"><div class="bill-total"><span>Total bill</span><strong id="checkoutTotal">£0.00</strong></div><div class="bill-breakdown" id="billBreakdown"></div><p>By continuing, you agree to the order details and the restaurant's terms. Demo checkout only — no order or payment is submitted.</p></section>
+</div>
+<div class="checkout-bottom"><div><small>Selected payment</small><b id="selectedPayment">Card</b></div><button type="button" id="proceedButton">Proceed · <span id="proceedTotal">£0.00</span></button></div>
+</section>
+</main>
+<div class="basket-bar" id="basketBar" hidden><span><b id="basketCount">0 items</b><small id="basketSubtotal">£0.00</small></span><button type="button" id="openBasket">View basket →</button></div>
+<div class="shade" id="basketShade"></div><aside class="basket-drawer" id="basketDrawer" aria-hidden="true"><div class="basket-heading"><div><small>YOUR ORDER</small><h2>Your basket</h2></div><button type="button" id="closeBasket" aria-label="Close basket">×</button></div><div class="basket-items" id="basketItems"></div><div class="basket-totals"><div><span>Subtotal</span><b id="basketDrawerTotal">£0.00</b></div><div><span>Delivery fee</span><span>To be confirmed</span></div><button type="button" id="checkoutButton">Continue to checkout →</button></div></aside>
+<div class="modal-shade" id="itemModalShade"><section class="item-modal" role="dialog" aria-modal="true" aria-labelledby="itemTitle"><button class="modal-x" type="button" id="closeItemModal" aria-label="Close">×</button><img id="itemImage" src="" alt=""><div class="item-modal-body"><small>ADD TO YOUR ORDER</small><h2 id="itemTitle"></h2><p id="itemDescription"></p><label class="spice-label">Spice preference<select id="itemSpice"><option>Regular</option><option>Mild</option><option>Medium</option><option>Hot</option></select></label><label class="spice-label">Special request<textarea id="itemNote" placeholder="Optional request"></textarea></label><div class="item-modal-footer"><div class="qty-stepper"><button id="itemMinus" type="button">−</button><b id="itemQuantity">1</b><button id="itemPlus" type="button">+</button></div><strong id="itemPrice">£0.00</strong><button id="addItemButton" type="button">Add</button></div></div></section></div>
+<div class="modal-shade" id="scheduleModalShade"><section class="schedule-modal" role="dialog" aria-modal="true" aria-labelledby="scheduleTitle"><button class="modal-x" type="button" id="closeSchedule" aria-label="Close">×</button><h2 id="scheduleTitle">Schedule your order</h2><p>Choose a preferred date and time. The restaurant must confirm availability.</p><label>Date<input id="scheduleDate" type="date"></label><label>Preferred time<input id="scheduleTime" type="time"></label><button type="button" class="primary-button" id="saveSchedule">Save schedule</button></section></div>
+</body></html>
