@@ -1,209 +1,143 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#17130f">
-  <meta name="description" content="Taste Andhra favourites at Andhra Deluxe in Nottingham. Browse our menu, build your basket and send an order request.">
-  <title>Andhra Deluxe | Andhra Flavours in Nottingham</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#941d63">
+  <meta name="description" content="Discover Andhra flavours, explore the menu and order online from Andhra Deluxe.">
+  <title>Andhra Deluxe | Andhra Flavours</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
   <script src="./app.js" defer></script>
 </head>
 <body>
-  <div class="announcement">A taste of Andhra · Nottingham</div>
-  <header class="site-header">
-    <a class="brand" href="#home" aria-label="Andhra Deluxe home">
-      <span class="brand-mark">AD</span>
-      <span class="brand-name">Andhra Deluxe<small>Indian Kitchen &amp; Bar</small></span>
+  <header class="home-header">
+    <a class="logo" href="#home" aria-label="Andhra Deluxe home">
+      <span class="logo-mark">AD</span>
+      <span class="logo-type">ANDHRA DELUXE<small>ANDHRA KITCHEN</small></span>
     </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
-    <nav class="main-nav" id="mainNav">
-      <a href="#home">Home</a><a href="#menu">Menu</a><a href="#story">Our story</a>
-      <a href="#order-help">Order help</a><a href="#contact">Contact</a>
-      <button class="nav-cart" id="openCartBtn">Your basket <span id="navCartCount">0</span></button>
+    <button class="hamburger" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="home-nav" id="mainNav">
+      <a href="#home">Home</a><a href="#special-menu">Special Menu</a><a href="#gallery">Gallery</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a>
+      <a class="nav-order" href="./order.html">Order Now <span>↗</span></a>
     </nav>
   </header>
 
   <main>
     <section class="hero" id="home">
-      <div class="hero-glow"></div>
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow light">ANDHRA DELUXE · NOTTINGHAM</p>
-          <h1>Big Andhra<br><em>flavours.</em><br>Made with heart.</h1>
-          <p>From fragrant biryanis to tangy gongura specials, bring the taste of Andhra to your table.</p>
-          <div class="hero-actions">
-            <a class="btn btn-gold" href="#menu">Order food <span>↗</span></a>
-            <a class="btn btn-ghost" href="#story">Discover our story</a>
-          </div>
-          <div class="hero-meta"><span>Freshly prepared</span><i></i><span>Andhra favourites</span><i></i><span>Nottingham</span></div>
-        </div>
-        <div class="hero-art" role="img" aria-label="Illustration of a traditional biryani platter">
-          <div class="hero-ring ring-one"></div><div class="hero-ring ring-two"></div>
-          <div class="food-plate"><span class="rice rice-one"></span><span class="rice rice-two"></span><span class="rice rice-three"></span><span class="plate-leaf">✦</span></div>
-          <div class="hero-seal"><b>AUTHENTIC</b><span>ANDHRA</span><small>FLAVOUR</small></div>
-          <div class="hero-caption">A little spice. A lot of soul.</div>
-        </div>
+      <div class="hero-copy">
+        <p class="hero-kicker">A LITTLE SPICE. A LOT OF SOUL.</p>
+        <p class="hero-welcome">WELCOME TO</p>
+        <h1>ANDHRA DELUXE</h1>
+        <p class="hero-place">AUTHENTIC ANDHRA FLAVOURS</p>
+        <p class="hero-description">From fiery regional favourites to comforting biryanis, discover food made for sharing.</p>
+        <a class="hero-button" href="./order.html">EXPLORE MENU <span>→</span></a>
       </div>
-      <div class="hero-bottom"></div>
+      <div class="hero-food">
+        <img src="https://tikkahousetx.com/pluto-images/funnel/images/e402c280-88e9-470b-9dd9-eb7081970fd9?fit=cover&w=810" alt="Chicken biryani with fragrant rice and herbs">
+        <div class="hero-stamp">ANDHRA<br><b>FLAVOUR</b></div>
+      </div>
+      <div class="hero-bottom-label">BIRYANIS · CURRIES · REGIONAL SPECIALITIES</div>
     </section>
 
-    <section class="quick-points">
-      <div class="container quick-points-grid">
-        <div><b>01</b><span>Andhra &amp; Telangana favourites</span></div>
-        <div><b>02</b><span>Biryanis, curries &amp; starters</span></div>
-        <div><b>03</b><span>Order for collection or ask about delivery</span></div>
+    <section class="special-section page-section" id="special-menu">
+      <div class="section-title">
+        <span>MADE TO MAKE YOU HUNGRY</span>
+        <h2>ANDHRA DELUXE <b>SPECIAL MENU</b></h2>
+        <i></i>
       </div>
+      <div class="special-grid">
+        <a class="special-card" href="./order.html#starters">
+          <img src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy%2Cf_auto%2Cq_auto%2Cw_300%2Ch_300%2Cc_fit/FOOD_CATALOG/IMAGES/CMS/2025/10/7/f27006ea-2afd-4422-930d-396e00040874_beb733e4-0990-4fdd-b684-8f995b022bf4.jpg" alt="Andhra style chicken curry">
+          <span>01</span><h3>STARTERS & CURRIES</h3><small>Discover bold favourites</small>
+        </a>
+        <a class="special-card" href="./order.html#biryanis">
+          <img src="https://tikkahousetx.com/pluto-images/funnel/images/e402c280-88e9-470b-9dd9-eb7081970fd9?fit=cover&w=810" alt="Chicken biryani">
+          <span>02</span><h3>BIRYANI SPECIALS</h3><small>Fragrant, rich and full of flavour</small>
+        </a>
+        <a class="special-card special-wide" href="./order.html#tiffins">
+          <img src="https://jaiindiankitchen.com/media/products/masala-dosa-jai-indian-kitchen.jpeg" alt="Masala dosa served with chutney and sambar">
+          <span>03</span><h3>TIFFINS & SIDES</h3><small>Something for every craving</small>
+        </a>
+      </div>
+      <a class="outline-button" href="./order.html">VIEW THE FULL MENU</a>
     </section>
 
-    <section class="section favourites-section container" id="favourites">
-      <div class="section-heading">
-        <div><p class="eyebrow">A FEW FAVOURITES</p><h2>Start with something<br><em>special.</em></h2></div>
-        <p>Try a few popular dishes from our kitchen.</p>
+    <section class="welcome-section page-section">
+      <div class="section-title">
+        <span>OUR RESTAURANT</span>
+        <h2>WELCOME TO <b>ANDHRA DELUXE</b></h2><i></i>
       </div>
-      <div class="favourites-grid" id="featuredItems"></div>
-    </section>
-
-    <section class="section menu-section" id="menu">
-      <div class="container">
-        <div class="section-heading menu-heading">
-          <div><p class="eyebrow">OUR MENU</p><h2>Find your next<br><em>favourite.</em></h2></div>
-          <p>Pick your dishes, add them to your basket and send your order request.</p>
-        </div>
-        <div class="menu-toolbar">
-          <label class="search-wrap"><span>⌕</span><input type="search" id="menuSearch" placeholder="Search dishes..." aria-label="Search menu"></label>
-          <label class="veg-filter"><input type="checkbox" id="vegOnly"> Vegetarian only</label>
-        </div>
-        <div class="menu-layout">
-          <aside class="menu-sidebar">
-            <p class="sidebar-title">MENU CATEGORIES</p>
-            <div id="categoryList" class="category-list"></div>
-          </aside>
-          <div class="menu-results" id="menuResults" aria-live="polite"></div>
-        </div>
-        <p class="menu-note">Menu prices are shown as a guide and may change. The restaurant will confirm your order and final total.</p>
+      <p class="section-intro">A place for good food, warm company and the unmistakable taste of Andhra.</p>
+      <div class="welcome-photo">
+        <img id="galleryImage" src="https://simplysouthindia.web.app/images/Gallery/simply-south-menu-item-2.jpg" alt="A spread of South Indian food">
+        <button class="gallery-arrow prev" id="galleryPrev" aria-label="Previous image">‹</button>
+        <button class="gallery-arrow next" id="galleryNext" aria-label="Next image">›</button>
+      </div>
+      <div class="gallery-dots" id="galleryDots" aria-label="Gallery image selection">
+        <button class="active" data-gallery-index="0" aria-label="Image 1"></button><button data-gallery-index="1" aria-label="Image 2"></button><button data-gallery-index="2" aria-label="Image 3"></button>
       </div>
     </section>
 
-    <section class="section story-section container" id="story">
-      <div class="story-image"><div class="story-emblem">AD<span>THE TASTE OF ANDHRA</span></div><p>Good food.<br><em>Good company.</em></p></div>
-      <div class="story-copy">
-        <p class="eyebrow">OUR STORY</p>
-        <h2>A little taste<br>of <em>Andhra.</em></h2>
-        <p>Andhra Deluxe brings the bold flavours of Andhra and Telangana to Nottingham. Our menu brings together biryanis, regional curries, crisp starters and much-loved favourites.</p>
-        <p>Come with family, meet friends or order a meal to enjoy at home.</p>
-        <a class="text-link" href="#menu">Explore the menu <span>→</span></a>
+    <section class="reviews-section page-section" id="reviews">
+      <div class="section-title">
+        <span>REVIEW</span>
+        <h2>WHAT OUR GUESTS <b>SAY</b></h2><i></i>
+      </div>
+      <div class="review-panel">
+        <div class="review-stars" aria-label="Guest reviews">★★★★★</div>
+        <h3>Your experience matters.</h3>
+        <p>We’re preparing this space for verified guest feedback. Check back soon or share your experience with our team.</p>
+        <a class="yellow-button" href="#feedback">SHARE FEEDBACK</a>
       </div>
     </section>
 
-    <section class="section kitchen-section" id="kitchen">
-      <div class="container">
-        <div class="section-heading light-heading"><div><p class="eyebrow light">FROM OUR KITCHEN</p><h2>Made for sharing.<br><em>Made to enjoy.</em></h2></div><p>Bring your appetite. We’ll take care of the flavour.</p></div>
-        <div class="kitchen-gallery">
-          <div class="gallery-tile tile-biryani"><span>01</span><b>Biryani<br>favourites</b></div>
-          <div class="gallery-tile tile-starters"><span>02</span><b>Fresh<br>starters</b></div>
-          <div class="gallery-tile tile-curries"><span>03</span><b>Andhra<br>curries</b></div>
-          <div class="gallery-tile tile-sides"><span>04</span><b>On the<br>side</b></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section order-help-section" id="order-help">
-      <div class="container">
-        <div class="section-heading"><div><p class="eyebrow">ORDERING MADE SIMPLE</p><h2>From our kitchen<br>to <em>your table.</em></h2></div><p>Need to place an order or check on one you already sent? Start here.</p></div>
-        <div class="help-grid">
-          <article class="help-card"><span>01</span><h3>Order online</h3><p>Choose your food, add it to your basket and send your order on WhatsApp.</p><a href="#menu">Start an order ↗</a></article>
-          <article class="help-card"><span>02</span><h3>Check an order</h3><p>Send your order reference and phone number to ask the team for an update.</p><a href="#track">Track an order ↗</a></article>
-          <article class="help-card"><span>03</span><h3>Need help?</h3><p>For missing items, order changes or refund requests, contact the restaurant.</p><a href="#contact">Get help ↗</a></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section track-section container" id="track">
-      <div class="track-copy"><p class="eyebrow">ORDER SUPPORT</p><h2>Need an order<br><em>update?</em></h2><p>Enter your order reference and phone number. We’ll prepare a message for the restaurant.</p></div>
-      <form id="trackForm" class="track-form">
-        <label>Order reference<input id="trackRef" required placeholder="Example: AD-123456"></label>
-        <label>Phone number<input id="trackPhone" required type="tel" placeholder="Number used for your order"></label>
-        <button class="btn btn-dark" type="submit">Ask for an update <span>→</span></button>
-        <small>Live order tracking is not connected yet. The restaurant will share your update.</small>
-      </form>
-    </section>
-
-    <section class="section contact-section" id="contact">
-      <div class="container">
-        <div class="section-heading"><div><p class="eyebrow">VISIT OR CONTACT US</p><h2>Come hungry.<br><em>Leave happy.</em></h2></div><p>We’re in Nottingham. Call us for table bookings, order questions or help with your visit.</p></div>
-        <div class="contact-grid">
-          <article class="contact-card contact-main"><p class="eyebrow light">FIND US</p><h3>Andhra Deluxe</h3><p>Unit 16, Avenue D<br>Nottingham NG1 1DX<br>United Kingdom</p><a class="btn btn-gold" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Unit+16+Avenue+D+Nottingham+NG1+1DX">Get directions ↗</a></article>
-          <article class="contact-card"><p class="eyebrow">CALL US</p><h3>Let’s talk.</h3><p>Questions about the menu, bookings, delivery or an existing order?</p><a class="phone-link" href="tel:+441159190422">+44 1159 190 422</a></article>
-          <article class="contact-card"><p class="eyebrow">OPENING TIMES</p><h3>Plan your visit.</h3><p>Opening times can change. Please call the restaurant before travelling or placing an order.</p><a class="text-link" href="tel:+441159190422">Call to check times →</a></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section faq-section">
-      <div class="container faq-layout">
-        <div><p class="eyebrow">GOOD TO KNOW</p><h2>A few quick<br><em>answers.</em></h2></div>
-        <div class="faq-list">
-          <article class="faq-item"><button class="faq-question" aria-expanded="false">Can I order for collection or delivery?<span>＋</span></button><div class="faq-answer">Collection can be requested. Delivery availability and any fees need to be confirmed by the restaurant for your address and chosen time.</div></article>
-          <article class="faq-item"><button class="faq-question" aria-expanded="false">Can I ask for a different spice level?<span>＋</span></button><div class="faq-answer">Add your spice preference or a special request when you choose a dish. The kitchen will confirm what can be prepared.</div></article>
-          <article class="faq-item"><button class="faq-question" aria-expanded="false">How do I ask about food allergies?<span>＋</span></button><div class="faq-answer">Please call the restaurant before ordering if you have an allergy or food intolerance. Do not rely on menu descriptions alone.</div></article>
-          <article class="faq-item"><button class="faq-question" aria-expanded="false">How do I request a refund or report a missing item?<span>＋</span></button><div class="faq-answer">Contact the restaurant with your order reference and explain the issue. The team will review it and confirm the next step.</div></article>
-          <article class="faq-item"><button class="faq-question" aria-expanded="false">Can I book a table?<span>＋</span></button><div class="faq-answer">Call the restaurant to ask about table availability and group bookings.</div></article>
-        </div>
-      </div>
+    <section class="feedback-section page-section" id="feedback">
+      <span class="feedback-eyebrow">FEEDBACK</span>
+      <h2>THANK YOU FOR CHOOSING<br>ANDHRA DELUXE</h2>
+      <p>Tell us about your visit or ordering experience.</p>
+      <a class="yellow-button" href="mailto:feedback@example.com">GIVE US FEEDBACK</a>
+      <small>Demo contact link — replace before launch.</small>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand"><a class="brand" href="#home"><span class="brand-mark">AD</span><span class="brand-name">Andhra Deluxe<small>Indian Kitchen &amp; Bar</small></span></a><p>Bold Andhra flavours and warm hospitality in Nottingham.</p></div>
-      <div><h4>EXPLORE</h4><a href="#menu">Menu &amp; order</a><a href="#story">Our story</a><a href="#track">Order support</a><a href="#contact">Contact</a></div>
-      <div><h4>CONTACT</h4><a href="tel:+441159190422">+44 1159 190 422</a><span>Unit 16, Avenue D<br>Nottingham NG1 1DX</span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Unit+16+Avenue+D+Nottingham+NG1+1DX">Get directions ↗</a></div>
+  <footer class="home-footer" id="contact">
+    <div class="footer-content">
+      <div class="footer-block">
+        <h2>Contact Us</h2><i></i>
+        <p>⌖ &nbsp; Address to be added,<br>&nbsp;&nbsp;&nbsp;&nbsp; Nottingham, UK</p>
+        <p>☎ &nbsp; +44 0000 000 000</p>
+        <p>✉ &nbsp; hello@example.com</p>
+      </div>
+      <div class="footer-block">
+        <h2>Get Social</h2><i></i>
+        <p>Social profiles will be added here.</p>
+      </div>
+      <div class="footer-block location-block">
+        <h2>Location</h2><i></i>
+        <div class="map-placeholder">Restaurant location will be added here</div>
+      </div>
+      <div class="footer-block hours-block">
+        <h2>Opening Hours</h2><i></i>
+        <div class="hours-table"><b>Day</b><b>Timing</b><span>Mon – Sun</span><span>To be confirmed</span></div>
+      </div>
+      <div class="footer-block hygiene-block">
+        <h2>Food Hygiene</h2><i></i>
+        <p>Official rating to be added after verification.</p>
+      </div>
     </div>
-    <div class="container footer-bottom"><span>© <span id="year"></span> Andhra Deluxe. All rights reserved.</span><span>Made for good food and good company.</span></div>
+    <div class="footer-bottom">
+      <b>ANDHRA DELUXE</b>
+      <p>© <span id="year"></span> Andhra Deluxe. All rights reserved.</p>
+      <p>Privacy Policy &nbsp;|&nbsp; Terms &amp; Conditions &nbsp;|&nbsp; Allergy Information</p>
+    </div>
   </footer>
 
-  <div class="mobile-cart-bar"><span id="mobileCartSummary">Your basket is empty</span><button id="mobileCartBtn">View basket · <b id="mobileCartTotal">£0.00</b></button></div>
-
-  <div class="modal-backdrop" id="itemModal" aria-hidden="true">
-    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="modal-close" data-close="itemModal" aria-label="Close">×</button><p class="eyebrow">ADD TO YOUR ORDER</p>
-      <h2 id="modalTitle">Choose your dish</h2><p id="modalDescription"></p>
-      <div class="modal-field"><span>Spice level</span><div class="choice-row" id="spiceOptions"><button class="choice active" data-spice="Medium">Medium</button><button class="choice" data-spice="Mild">Mild</button><button class="choice" data-spice="Hot">Hot</button></div></div>
-      <label class="modal-field">Special request<textarea id="itemNote" placeholder="Any request? (optional)"></textarea></label>
-      <div class="modal-footer"><div class="quantity"><button id="modalMinus">−</button><b id="modalQuantity">1</b><button id="modalPlus">+</button></div><b class="modal-price" id="modalPrice">£0.00</b><button class="btn btn-dark" id="confirmAdd">Add to basket</button></div>
-    </section>
-  </div>
-
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping basket" aria-hidden="true">
-    <div class="drawer-head"><div><p class="eyebrow">YOUR ORDER</p><h2>Your basket</h2></div><button class="drawer-close" id="closeCartBtn" aria-label="Close basket">×</button></div>
-    <div class="cart-items" id="cartItems"></div>
-    <div class="cart-bottom">
-      <div class="order-type"><button class="type-choice active" data-order-type="Collection">Collection</button><button class="type-choice" data-order-type="Delivery">Delivery request</button></div>
-      <div class="totals"><div><span>Subtotal</span><b id="cartSubtotal">£0.00</b></div><div><span>Delivery / other fees</span><b>Confirm with restaurant</b></div><div class="grand-total"><span>Subtotal</span><b id="cartTotal">£0.00</b></div></div>
-      <button class="btn btn-dark full-width" id="checkoutBtn">Continue to checkout →</button>
-      <small>Final availability, fees and payment options are confirmed by the restaurant.</small>
-    </div>
+  <aside class="sticky-order-cta">
+    <span>Hungry for Andhra flavours?</span>
+    <a href="./order.html">ORDER NOW</a>
   </aside>
-
-  <div class="modal-backdrop" id="checkoutModal" aria-hidden="true">
-    <section class="modal checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
-      <button class="modal-close" data-close="checkoutModal" aria-label="Close">×</button>
-      <p class="eyebrow">ALMOST THERE</p><h2 id="checkoutTitle">Your details</h2><p id="checkoutOrderType">Collection request</p>
-      <form id="checkoutForm">
-        <label class="modal-field">Your name<input id="customerName" required autocomplete="name"></label>
-        <label class="modal-field">Phone number<input id="customerPhone" required type="tel" autocomplete="tel"></label>
-        <label class="modal-field" id="addressField" hidden>Delivery address<textarea id="customerAddress" autocomplete="street-address"></textarea></label>
-        <label class="modal-field">Order note<textarea id="orderNote" placeholder="Anything else we should know?"></textarea></label>
-        <div class="grand-total checkout-total"><span>Subtotal</span><b id="checkoutTotal">£0.00</b></div>
-        <button class="btn btn-dark full-width" type="submit">Send order on WhatsApp ↗</button>
-        <small>WhatsApp will open with your order details. Your order is not confirmed until the restaurant replies.</small>
-      </form>
-    </section>
-  </div>
 </body>
 </html>
