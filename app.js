@@ -1,7 +1,7 @@
 const galleryImages = [
-  {src:"https://simplysouthindia.web.app/images/Gallery/simply-south-menu-item-2.jpg",alt:"South Indian food spread"},
-  {src:"https://jaiindiankitchen.com/media/products/masala-dosa-jai-indian-kitchen.jpeg",alt:"Masala dosa with sambar and chutney"},
-  {src:"https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy%2Cf_auto%2Cq_auto%2Cw_300%2Ch_300%2Cc_fit/FOOD_CATALOG/IMAGES/CMS/2025/10/7/f27006ea-2afd-4422-930d-396e00040874_beb733e4-0990-4fdd-b684-8f995b022bf4.jpg",alt:"Indian chicken curry"}
+  {src:"https://www.zoopindia.com/_next/image?q=75&url=https%3A%2F%2Fmedia.zoopindia.com%2Fixigo-outlets-images%2Fi1626.webp&w=580",alt:"Crispy Peri Peri Gobi — Andhra Deluxe starter"},
+  {src:"https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy%2Cf_auto%2Cq_auto%2Cw_400/ijikwetfhsrraxk9cbl6",alt:"Andhra Chicken Curry — Andhra Deluxe main"},
+  {src:"https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy%2Cf_auto%2Cq_auto%2Cw_400/ijikwetfhsrraxk9cbl6",alt:"Almond Shahi Tukda — Andhra Deluxe dessert"}
 ];
 const image = document.getElementById("galleryImage");
 const dots = [...document.querySelectorAll("[data-gallery-index]")];
