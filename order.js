@@ -46,6 +46,8 @@ let selectedItem = null;
 let selectedQty = 1;
 let cart = [];
 let scheduledText = "As soon as possible · Subject to restaurant confirmation";
+let searchText = "";
+const escapeHtml = value => String(value ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
 try {
   const saved = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
   if (Array.isArray(saved)) cart = saved.filter(row => row && menuItems.some(item => item.id === row.id) && Number.isInteger(row.qty) && row.qty > 0);
@@ -64,7 +66,7 @@ function renderCategories(){
 function renderMenu(){
   const groups = selectedCategory === "All" ? categories.slice(1) : [selectedCategory];
   $("menuList").innerHTML = groups.map(category => {
-    const items = menuItems.filter(item=>item.category===category);
+    const items = menuItems.filter(item=>item.category===category && (!searchText || (item.name+" "+item.description+" "+item.category).toLowerCase().includes(searchText)));
     if(!items.length) return "";
     return '<section class="menu-group" id="group-'+category.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'"><div class="menu-group-heading"><span>'+category+'</span><span>'+items.length+' items</span></div><div class="menu-items">'+items.map(item=>{
       return '<article class="menu-product"><div class="menu-product-copy"><span class="veg-mark '+(item.veg?'':'nonveg')+'"><i></i>'+(item.veg?'VEGETARIAN':'NON-VEGETARIAN')+'</span><h3>'+item.name+'</h3><p>'+item.description+'</p><span class="product-price">'+money(item.price)+'</span>'+(item.tag?'<small class="item-tag">'+item.tag+'</small>':'')+'</div><div class="product-photo"><img src="'+imageFor(item)+'" alt="'+item.name+'" loading="lazy"><button type="button" data-add="'+item.id+'" aria-label="Add '+item.name+'">+</button></div></article>';
