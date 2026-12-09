@@ -72,6 +72,7 @@ function renderMenu(){
       return '<article class="menu-product"><div class="menu-product-copy"><span class="veg-mark '+(item.veg?'':'nonveg')+'"><i></i>'+(item.veg?'VEGETARIAN':'NON-VEGETARIAN')+'</span><h3>'+item.name+'</h3><p>'+item.description+'</p><span class="product-price">'+money(item.price)+'</span>'+(item.tag?'<small class="item-tag">'+item.tag+'</small>':'')+'</div><div class="product-photo"><img src="'+imageFor(item)+'" alt="'+item.name+'" loading="lazy"><button type="button" data-add="'+item.id+'" aria-label="Add '+item.name+'">+</button></div></article>';
     }).join("")+'</div></section>';
   }).join("");
+  if (!$("menuList").innerHTML) $("menuList").innerHTML = '<p class="no-search-results">No dishes match your search. Try another dish or category.</p>';
 }
 function updateFacts(){
   $("basketBar").hidden = count()===0;
@@ -193,7 +194,9 @@ $("savedCardsButton").addEventListener("click",()=>$("savedCardModalShade").clas
 $("closeSavedCards").addEventListener("click",()=>$("savedCardModalShade").classList.remove("open"));
 $("savedCardModalShade").addEventListener("click",event=>{if(event.target===$("savedCardModalShade"))$("savedCardModalShade").classList.remove("open");});
 $("addSavedCard").addEventListener("click",()=>alert("Adding and storing cards requires a secure payment provider. Do not enter card details in this demo."));
-$("checkoutMenuButton").addEventListener("click",()=>$("savedCardModalShade").classList.add("open"));
+$("checkoutMenuButton").addEventListener("click",()=>{$("checkoutMenuPanel").hidden=!$("checkoutMenuPanel").hidden;});
+$("returnToMenu").addEventListener("click",()=>{ $("checkoutMenuPanel").hidden=true; backToStore(); });
+$("returnToBasket").addEventListener("click",()=>{ $("checkoutMenuPanel").hidden=true; backToStore(); openBasket(); });
 document.querySelectorAll('input[name="payment"]').forEach(input=>input.addEventListener("change",()=>{$("selectedPayment").textContent=input.value;}));
 $("proceedButton").addEventListener("click",()=>{
   const name=$("customerName").value.trim();const phone=$("customerPhone").value.trim();
