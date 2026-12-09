@@ -27,3 +27,48 @@ body.order-body{background:#FFF7E9;color:#292522}
 .donation-choice input,.payment-choice input,.schedule-slots input{accent-color:#28543C}
 .overline{color:#681D18}
 .toast{background:#28543C}
+
+
+/* Andhra Deluxe menu and checkout palette matched to the restaurant's red/gold menu */
+:root{--order-yellow:#E6B84F;--order-plum:#8F1D1B;--order-ink:#2D211D;--order-muted:#705D51;--order-border:#EAD9BE;--order-green:#31583B}
+body.order-body{background:#FFF9EF;color:#2D211D}
+.order-header{background:#FFF9EF}
+.order-brand-mark{background:#8F1D1B;color:#F8D77D}
+.order-brand>span:last-child small{color:#8F1D1B}
+.back-home,.round-back{background:#F2E5D3;color:#8F1D1B}
+.store-banner{background:#8F1D1B}
+.store-banner img{filter:brightness(.48) sepia(.12)}
+.store-banner:after{background:linear-gradient(90deg,#641412e8 0%,#8F1D1B88 58%,transparent 100%)}
+.store-banner-copy>span{color:#F7D477}
+.service-select{background:#F0E4D3}
+.service-option.selected{background:#FFF9EF;box-shadow:0 2px 10px #64141214}
+.schedule-shortcut{background:#641412;color:#FFF9EF}
+.schedule-shortcut small{color:#F4E2CF}
+.store-info{color:#705D51}
+.store-demo-label{background:#F8E8BD;color:#6A251B}
+.menu-search input{background:#FFFCF6}
+.menu-search input:focus{border-color:#8F1D1B}
+.category-strip{background:#FFF9EF;border-color:#EAD9BE}
+.category-tab{border-color:#EAD9BE;background:#FFFCF6;color:#573B32}
+.category-tab.active{background:#8F1D1B;color:#FFF9EF;border-color:#8F1D1B}
+.dish-card{background:#FFFCF6;border-color:#EAD9BE}
+.dish-item-name,.basket-item-name{color:#641412}
+.food-marker{color:#31583B}
+.add-dish{color:#8F1D1B}
+.menu-cart-bar{background:#641412}
+.menu-cart-bar button,.primary-action{background:#E6B84F;color:#641412}
+.add-more{color:#8F1D1B}
+.basket-summary,.checkout-bottom{background:#FFF9EF;border-color:#EAD9BE}
+.summary-note{background:#F8EEDB;color:#704322}
+.summary-note small{color:#705D51}
+.summary-trigger{background:#F3E7D7}
+.overline,.back-link{color:#8F1D1B}
+.confirmation-summary{background:#F8EEDB}
+.sheet{background:#FFF9EF}
+.sheet-heading button{background:#F2E5D3;color:#8F1D1B}
+.address-grid input,.notes-label textarea{background:#FFFCF6;border-color:#EAD9BE}
+.schedule-days{background:#F2E5D3}
+.schedule-days button.active{color:#8F1D1B}
+.schedule-slots label{border-color:#EAD9BE}
+.schedule-slots input{accent-color:#8F1D1B}
+.toast{background:#641412}
