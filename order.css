@@ -135,3 +135,26 @@
  .item-modal>img{height:175px}.item-modal-body{padding:16px}.item-modal-footer{gap:9px}.item-modal-footer>button{padding:12px 15px}
 }
 @media(max-width:370px){.store-facts{grid-template-columns:1fr 1fr 30px}.store-facts>div:nth-child(3){display:none}.menu-product{grid-template-columns:minmax(0,1fr) 100px}.checkout-bottom button{padding:13px 12px}}
+
+
+/* Reference-aligned search and saved-card states */
+.search-toggle{margin-left:auto;width:44px;height:44px;border:0;background:#f0f0f0;border-radius:50%;font-size:31px;line-height:1;color:#171717}
+.menu-search-row{position:sticky;top:84px;z-index:31;background:#fff;padding:12px 18px;border-bottom:1px solid var(--line)}
+.menu-search-row[hidden]{display:none}
+.menu-search-row input{width:100%;padding:13px 15px;border:1px solid #ddd;border-radius:9px;font-size:14px}
+.no-search-results{padding:45px 15px;text-align:center;color:#777;background:#f8f8f8;border-radius:10px}
+.checkout-menu-button{margin-left:auto;width:40px;height:40px;border:0;background:none;font-size:27px;color:#777}
+.saved-card-modal{position:relative;width:min(540px,100%);min-height:420px;background:#f6f6f6;border-radius:12px;padding:25px 24px}
+.saved-card-modal h2{text-align:center;font-size:23px;margin:28px 0}
+.add-card-row{width:100%;display:flex;align-items:center;gap:12px;background:#fff;border:0;border-radius:8px;padding:18px;font-size:18px;text-align:left}
+.add-card-row span{font-size:15px}.add-card-row{font-weight:700}.add-card-row::first-letter{font-size:22px}
+.saved-card-empty{text-align:center;padding:32px 10px 24px}
+.empty-card-art{width:120px;height:100px;margin:auto;background:#e6e6e6;color:#ccc;display:grid;place-items:center;font-size:60px;clip-path:polygon(12% 12%,88% 12%,100% 28%,100% 100%,0 100%,0 28%)}
+.saved-card-empty h3{font-size:20px;font-weight:500;margin:10px 0}
+.saved-card-empty p{font-size:18px;margin:0;color:#444}
+.saved-card-modal>small{display:block;text-align:center;font-size:10px;color:#888}
+@media(max-width:600px){
+ .menu-search-row{top:74px;padding:10px 12px}
+ .saved-card-modal{position:absolute;inset:10% 0 0;width:100%;border-radius:16px 16px 0 0;padding:25px 18px}
+ .saved-card-modal h2{margin:32px 0}
+}
