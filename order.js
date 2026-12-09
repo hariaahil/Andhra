@@ -69,7 +69,7 @@ function renderBasket(){
  if(!cart.length){host.innerHTML='<div class="basket-empty"><div style="font-size:42px">🛍</div><strong>Your basket is empty</strong><p>Add your favourite Andhra dishes to get started.</p></div>'}
  else{host.innerHTML=cart.map(row=>{const item=menuItems.find(d=>d.id===row.id);return item?`
  <article class="basket-row"><img src="${item.image}" alt="${escapeHtml(item.name)}">
- <div><div class="basket-item-name">${escapeHtml(item.name)}</div><div class="basket-item-price">${money(item.price*row.qty)}</div><button class="remove-item" data-remove="${item.id}">Remove</button></div>
+ <div><div class="basket-item-name">${escapeHtml(item.name)}</div><div class="basket-item-price">${money(item.price==null?null:item.price*row.qty)}</div><button class="remove-item" data-remove="${item.id}">Remove</button></div>
  <div class="qty-controls"><button data-qty="-1" data-id="${item.id}" aria-label="Decrease quantity">−</button><span>${row.qty}</span><button data-qty="1" data-id="${item.id}" aria-label="Increase quantity">+</button></div></article>`:''}).join("")}
  $("basketSubtotal").textContent=money(subtotal());$("basketTotal").textContent=money(subtotal());
 }
