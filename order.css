@@ -158,3 +158,8 @@
  .saved-card-modal{position:absolute;inset:10% 0 0;width:100%;border-radius:16px 16px 0 0;padding:25px 18px}
  .saved-card-modal h2{margin:32px 0}
 }
+
+.checkout-menu-panel{position:sticky;top:162px;z-index:32;margin-left:auto;width:min(280px,90vw);background:#fff;box-shadow:0 12px 35px #0002;border-radius:0 0 10px 10px}
+.checkout-menu-panel[hidden]{display:none}
+.checkout-menu-panel a,.checkout-menu-panel button{display:block;width:100%;border:0;border-bottom:1px solid #eee;background:#fff;padding:15px 18px;text-align:left;font-size:13px}
+@media(max-width:600px){.checkout-menu-panel{position:fixed;top:142px;right:10px;margin:0}}
