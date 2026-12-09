@@ -138,7 +138,6 @@ $("basketItems").addEventListener("click",event=>{
  const qty=event.target.closest("[data-qty]");if(qty)changeQty(qty.dataset.id,Number(qty.dataset.qty));
 });
 $("toCheckout").addEventListener("click",()=>{if(!cart.length){showToast("Add a dish before checkout");return}setView("checkoutView")});
-$("add-more")?.addEventListener?.("click",()=>setView("menuView"));
 $("openSchedule").addEventListener("click",()=>openModal("scheduleModal"));
 $("scheduleOption").addEventListener("click",()=>openModal("scheduleModal"));
 $("asapOption").addEventListener("click",()=>{scheduled=false;renderCheckout()});
