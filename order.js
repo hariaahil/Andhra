@@ -186,4 +186,5 @@ $("proceedButton").addEventListener("click",()=>{
   alert("This is a demo checkout. No order has been submitted and no payment has been taken. Your basket has been kept.");
 });
 document.addEventListener("keydown",event=>{if(event.key==="Escape"){closeBasket();closeItem();hideSchedule();$("orderMenuPanel").classList.remove("open");}});
+function renderCart(){updateFacts();}
 renderCategories();renderMenu();updateFacts();renderCheckoutFulfilment();renderCart();
