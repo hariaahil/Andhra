@@ -77,7 +77,8 @@ function updateFacts(){
   $("basketBar").hidden = count()===0;
   $("basketCount").textContent = count()+" item"+(count()===1?"":"s")+" in basket";
   $("basketSubtotal").textContent = money(subtotal());
-  $("menuCartCount").textContent = String(count());
+  const menuCartCount = $("menuCartCount");
+  if (menuCartCount) menuCartCount.textContent = String(count());
   $("basketDrawerTotal").textContent = money(subtotal());
   $("basketItems").innerHTML = cart.length ? cart.map((row,index)=>
     '<article class="basket-row"><div><h3>'+escapeHtml(row.name)+'</h3><small>'+money(row.price)+' each · '+escapeHtml(row.spice||"Regular")+(row.note?" · "+escapeHtml(row.note):"")+'</small><strong>'+money(row.price*row.qty)+'</strong></div><div class="basket-quantity"><button type="button" data-change="'+index+'" data-delta="-1">−</button><b>'+row.qty+'</b><button type="button" data-change="'+index+'" data-delta="1">+</button></div></article>'
@@ -144,6 +145,15 @@ function backToStore(){
   $("checkoutView").hidden=true;$("storeView").hidden=false;updateFacts();window.scrollTo({top:0,behavior:"instant"});history.replaceState(null,"",location.pathname);
 }
 
+$("searchToggle").addEventListener("click",()=>{
+  const row=$("menuSearchRow");
+  row.hidden=!row.hidden;
+  if(!row.hidden)$("menuSearch").focus();
+});
+$("menuSearch").addEventListener("input",event=>{
+  searchText=event.target.value.toLowerCase().trim();
+  renderMenu();
+});
 $("categoryBar").addEventListener("click",event=>{
   const button=event.target.closest("[data-category]");if(!button)return;
   selectedCategory=button.dataset.category;renderCategories();renderMenu();
