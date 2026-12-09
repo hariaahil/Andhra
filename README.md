@@ -1,41 +1,34 @@
 # Andhra Deluxe
 
-A mobile-friendly restaurant website for Andhra Deluxe, Nottingham.
+A responsive restaurant website and separate online-ordering storefront inspired by the mobile experience supplied as the design reference.
+
+## Pages
+
+- `index.html` — restaurant homepage: food-led hero, special menu tiles, image gallery, guest feedback area, contact/location placeholders, opening-hours placeholder, hygiene-rating placeholder and persistent Order Now action.
+- `order.html` — separate ordering storefront with delivery/pickup selection, menu categories, dish cards, basket, address details, sample scheduling, voucher area, payment-method UI, order summary and demo confirmation.
+- `styles.css` / `app.js` — homepage styles and interactions.
+- `order.css` / `order.js` — ordering storefront styles and demo interactions.
 
 ## Run locally
 
-Open `index.html` in a browser, or serve this folder with any static file server.
+Open `index.html` in a browser. Use a static web server for the best experience:
 
-## Website features
+```bash
+python -m http.server 8000
+```
 
-- Restaurant landing page, highlights, story, gallery, contact and FAQs
-- Menu categories, search and vegetarian filter
-- Dish detail modal with spice choice, special request and quantity
-- Basket with quantity updates and subtotal calculation
-- Collection and delivery request selection
-- Checkout message prepared for WhatsApp
-- Order update request through WhatsApp
-- Responsive mobile navigation and basket bar
+Then open `http://localhost:8000`.
 
-## Important integration notes
+## Important: demo mode
 
-This is a static front-end website. WhatsApp is used to send order requests to the restaurant. An order is not accepted until the restaurant confirms it.
+The ordering journey is a front-end prototype only. It does not submit an order, take payment, create a restaurant order record, or provide live tracking. The payment choices, schedule slots, voucher form, customer details and confirmation screen are demonstration UI. Cart data is stored locally in the browser.
 
-The project does not yet include:
-- Card payment processing
-- Live kitchen / courier order tracking
-- Restaurant admin dashboard or order database
-- Automated refunds
-- Delivery postcode checks or live delivery fee calculation
+Before accepting real orders, connect a secure backend, restaurant order management, delivery-area and fee rules, live availability, scheduling, payment provider, order status updates, refund process and admin dashboard. Do not accept payments using this demo.
 
-Those features need a secure backend and the restaurant's payment, delivery and order-management integrations.
+## Placeholder business details
 
-## Menu data
+The displayed phone number, email, address, map, social links, opening hours and food hygiene rating are placeholders. No real restaurant phone number, street address, map pin or WhatsApp destination is included in the current site.
 
-The first menu version uses items and prices found on public online menu listings for Andhra Deluxe. Prices, availability, ingredients and allergen details can change. The restaurant should confirm the final menu before the website is used for paid orders.
+## Menu and photography
 
-## Contact details shown
-
-Andhra Deluxe  
-Unit 16, Avenue D, Nottingham NG1 1DX  
-+44 1159 190 422
+Menu examples and prices are retained as provisional data and must be verified by the restaurant before launch. Food photographs are illustrative external image references, not confirmed Andhra Deluxe product photography. Replace them with approved restaurant-owned images before commercial use.
