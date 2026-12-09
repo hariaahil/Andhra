@@ -8,8 +8,8 @@
   <link rel="stylesheet" href="./order.css"><script src="./order.js" defer></script>
 </head>
 <body>
-<header class="order-header"><a class="back-link" href="./index.html" aria-label="Back to homepage">‹</a><a class="order-brand" href="./index.html">Andhra Deluxe <small>NOTTINGHAM</small></a><button class="order-menu-button" id="orderMenuButton" aria-label="Open order menu">☰</button></header>
-<div class="order-menu-panel" id="orderMenuPanel"><a href="./index.html">Restaurant homepage</a><a href="#menu">Order now</a><button id="openBasketFromMenu">Cart <span id="menuCartCount">0</span></button></div>
+<header class="order-header"><a class="back-link" href="./index.html" aria-label="Back to homepage">‹</a><a class="order-brand" href="./index.html">Andhra Deluxe <small>NOTTINGHAM</small></a><button class="search-toggle" type="button" id="searchToggle" aria-label="Search menu">⌕</button></header>
+<div class="menu-search-row" id="menuSearchRow" hidden><input id="menuSearch" type="search" placeholder="Search dishes..." aria-label="Search dishes"></div>
 <main>
 <div class="store-view" id="storeView">
 <section class="store-intro">
@@ -28,7 +28,7 @@
 </div>
 
 <section class="checkout-view" id="checkoutView" hidden>
-<div class="checkout-title"><button type="button" id="backToStore">‹</button><h1>Checkout</h1><span></span></div>
+<div class="checkout-title"><button type="button" id="backToStore">‹</button><h1>Checkout</h1><button class="checkout-menu-button" type="button" id="checkoutMenuButton" aria-label="Order menu">☰</button></div>
 <div class="checkout-content">
 <section class="checkout-section"><h2>Your details</h2><div class="form-grid">
 <label>Full name<input id="customerName" autocomplete="name" placeholder="Enter your name" required></label>
@@ -54,5 +54,6 @@
 <div class="basket-bar" id="basketBar" hidden><span><b id="basketCount">0 items</b><small id="basketSubtotal">£0.00</small></span><button type="button" id="openBasket">View basket →</button></div>
 <div class="shade" id="basketShade"></div><aside class="basket-drawer" id="basketDrawer" aria-hidden="true"><div class="basket-heading"><div><small>YOUR ORDER</small><h2>Your basket</h2></div><button type="button" id="closeBasket" aria-label="Close basket">×</button></div><div class="basket-items" id="basketItems"></div><div class="basket-totals"><div><span>Subtotal</span><b id="basketDrawerTotal">£0.00</b></div><div><span>Delivery fee</span><span>To be confirmed</span></div><button type="button" id="checkoutButton">Continue to checkout →</button></div></aside>
 <div class="modal-shade" id="itemModalShade"><section class="item-modal" role="dialog" aria-modal="true" aria-labelledby="itemTitle"><button class="modal-x" type="button" id="closeItemModal" aria-label="Close">×</button><img id="itemImage" src="" alt=""><div class="item-modal-body"><small>ADD TO YOUR ORDER</small><h2 id="itemTitle"></h2><p id="itemDescription"></p><label class="spice-label">Spice preference<select id="itemSpice"><option>Regular</option><option>Mild</option><option>Medium</option><option>Hot</option></select></label><label class="spice-label">Special request<textarea id="itemNote" placeholder="Optional request"></textarea></label><div class="item-modal-footer"><div class="qty-stepper"><button id="itemMinus" type="button">−</button><b id="itemQuantity">1</b><button id="itemPlus" type="button">+</button></div><strong id="itemPrice">£0.00</strong><button id="addItemButton" type="button">Add</button></div></div></section></div>
+<div class="modal-shade" id="savedCardModalShade"><section class="saved-card-modal" role="dialog" aria-modal="true" aria-labelledby="savedCardTitle"><button class="modal-x" type="button" id="closeSavedCards" aria-label="Close">×</button><h2 id="savedCardTitle">Saved Card</h2><button type="button" class="add-card-row" id="addSavedCard">＋ <span>Add a Card</span> ›</button><div class="saved-card-empty"><div class="empty-card-art">▱</div><h3>Saved Card</h3><p>No saved Cards.</p></div><small>Secure card storage will be enabled when a payment provider is connected.</small></section></div>
 <div class="modal-shade" id="scheduleModalShade"><section class="schedule-modal" role="dialog" aria-modal="true" aria-labelledby="scheduleTitle"><button class="modal-x" type="button" id="closeSchedule" aria-label="Close">×</button><h2 id="scheduleTitle">Schedule your order</h2><p>Choose a preferred date and time. The restaurant must confirm availability.</p><label>Date<input id="scheduleDate" type="date"></label><label>Preferred time<input id="scheduleTime" type="time"></label><button type="button" class="primary-button" id="saveSchedule">Save schedule</button></section></div>
 </body></html>
