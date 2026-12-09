@@ -276,7 +276,7 @@ function submitOrder(event) {
     "Please confirm the items, availability, final fees and payment options."
   ].filter(Boolean).join("\n");
   const url = "https://wa.me/" + RESTAURANT_PHONE + "?text=" + encodeURIComponent(message);
-  const opened = window.open(url, "_blank", "noopener,noreferrer");
+  const opened = window.open(url, "_blank");
   if (!opened) {
     alert("Please allow pop-ups to send your order on WhatsApp, or call the restaurant.");
     return;
