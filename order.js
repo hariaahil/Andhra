@@ -80,7 +80,7 @@ function updateFacts(){
   $("menuCartCount").textContent = String(count());
   $("basketDrawerTotal").textContent = money(subtotal());
   $("basketItems").innerHTML = cart.length ? cart.map((row,index)=>
-    '<article class="basket-row"><div><h3>'+row.name+'</h3><small>'+money(row.price)+' each · '+(row.spice||"Regular")+(row.note?" · "+row.note:"")+'</small><strong>'+money(row.price*row.qty)+'</strong></div><div class="basket-quantity"><button type="button" data-change="'+index+'" data-delta="-1">−</button><b>'+row.qty+'</b><button type="button" data-change="'+index+'" data-delta="1">+</button></div></article>'
+    '<article class="basket-row"><div><h3>'+escapeHtml(row.name)+'</h3><small>'+money(row.price)+' each · '+escapeHtml(row.spice||"Regular")+(row.note?" · "+escapeHtml(row.note):"")+'</small><strong>'+money(row.price*row.qty)+'</strong></div><div class="basket-quantity"><button type="button" data-change="'+index+'" data-delta="-1">−</button><b>'+row.qty+'</b><button type="button" data-change="'+index+'" data-delta="1">+</button></div></article>'
   ).join("") : '<div class="basket-empty">Your basket is empty.<br>Choose a dish to get started.</div>';
 }
 function openBasket(){
@@ -160,8 +160,8 @@ document.querySelectorAll("[data-fulfilment]").forEach(button=>button.addEventLi
 $("checkoutFulfilment").addEventListener("click",event=>{
   const button=event.target.closest("[data-checkout-type]");if(button)setFulfilment(button.dataset.checkoutType);
 });
-$("orderMenuButton").addEventListener("click",()=>$("orderMenuPanel").classList.toggle("open"));
-$("openBasketFromMenu").addEventListener("click",()=>{$("orderMenuPanel").classList.remove("open");openBasket();});
+$("searchToggle").addEventListener("click",()=>{const row=$("menuSearchRow");row.hidden=!row.hidden;if(!row.hidden)$("menuSearch").focus();});
+$("menuSearch").addEventListener("input",event=>{searchText=event.target.value.toLowerCase().trim();renderMenu();});
 $("storeInfoButton").addEventListener("click",()=>alert("Restaurant rating, minimum order and delivery distance will be added after the restaurant confirms these details."));
 $("openSchedule").addEventListener("click",showSchedule);
 $("closeSchedule").addEventListener("click",hideSchedule);
@@ -179,7 +179,11 @@ $("itemPlus").addEventListener("click",()=>changeItemQty(1));
 $("addItemButton").addEventListener("click",addSelected);
 $("voucherToggle").addEventListener("click",()=>{$("voucherEntry").hidden=!$("voucherEntry").hidden;});
 $("applyVoucher").addEventListener("click",()=>alert("Voucher codes are not connected in this demo. No discount has been applied."));
-$("savedCardsButton").addEventListener("click",()=>alert("No saved cards are stored. Secure card storage will require a payment provider integration."));
+$("savedCardsButton").addEventListener("click",()=>$("savedCardModalShade").classList.add("open"));
+$("closeSavedCards").addEventListener("click",()=>$("savedCardModalShade").classList.remove("open"));
+$("savedCardModalShade").addEventListener("click",event=>{if(event.target===$("savedCardModalShade"))$("savedCardModalShade").classList.remove("open");});
+$("addSavedCard").addEventListener("click",()=>alert("Adding and storing cards requires a secure payment provider. Do not enter card details in this demo."));
+$("checkoutMenuButton").addEventListener("click",()=>$("savedCardModalShade").classList.add("open"));
 document.querySelectorAll('input[name="payment"]').forEach(input=>input.addEventListener("change",()=>{$("selectedPayment").textContent=input.value;}));
 $("proceedButton").addEventListener("click",()=>{
   const name=$("customerName").value.trim();const phone=$("customerPhone").value.trim();
@@ -187,6 +191,6 @@ $("proceedButton").addEventListener("click",()=>{
   if(selectedFulfilment==="Delivery"&&(!$("customerAddress").value.trim()||!$("customerPostcode").value.trim())){alert("Please enter your delivery address and postcode.");return;}
   alert("This is a demo checkout. No order has been submitted and no payment has been taken. Your basket has been kept.");
 });
-document.addEventListener("keydown",event=>{if(event.key==="Escape"){closeBasket();closeItem();hideSchedule();$("orderMenuPanel").classList.remove("open");}});
+document.addEventListener("keydown",event=>{if(event.key==="Escape"){closeBasket();closeItem();hideSchedule();$("savedCardModalShade").classList.remove("open");}});
 function renderCart(){updateFacts();}
 renderCategories();renderMenu();updateFacts();renderCheckoutFulfilment();renderCart();
