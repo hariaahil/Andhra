@@ -24,3 +24,33 @@ body{background:var(--cream)}
 .nav-order,.hero-button,.yellow-button{background:#D6A64B;color:#43120F}
 .outline-button{border-color:#681D18;color:#681D18}
 @media(max-width:680px){.home-nav{background:#FFFCF5}}
+
+
+/* Andhra Deluxe brand reference alignment: burgundy-red and warm gold */
+:root{--plum:#8F1D1B;--plum-dark:#641412;--yellow:#E6B84F;--paper:#FFF5E5;--ink:#2D211D;--green:#31583B}
+body{background:#FFF9EF}
+.home-header{background:#FFF9EF}
+.logo-type{color:#8F1D1B}
+.logo-type small{color:#5A3028}
+.logo-mark{background:#8F1D1B;color:#F8D77D}
+.hero{background:radial-gradient(ellipse at 50% 65%,#B52A24 0,#8F1D1B 52%,#641412 100%)}
+.hero:before{background-image:radial-gradient(circle at 10% 20%,#F5D88B33 0 2px,transparent 3px),radial-gradient(circle at 90% 40%,#F5D88B44 0 2px,transparent 3px)}
+.hero-kicker,.hero-welcome,.hero-stamp{color:#F7D477}
+.hero h1{text-shadow:3px 4px 0 #54110F}
+.hero-stamp{border-color:#E6B84F;background:#641412cc}
+.section-title h2 b{color:#8F1D1B}
+.section-title i{background:linear-gradient(90deg,#E6B84F 0 22%,#8F1D1B 22% 100%)}
+.special-card>span{background:#E6B84F;color:#641412}
+.welcome-section{background:#FFF1DE}
+.feedback-section{background:#F5E4CA}
+.outline-button{border-color:#8F1D1B;color:#8F1D1B}
+.gallery-arrow{color:#8F1D1B}
+.gallery-dots button.active{background:#E6B84F}
+.review-stars{color:#D29A31}
+.home-footer{background:#3A1714}
+.footer-block>i{background:linear-gradient(90deg,#E6B84F,transparent)}
+.sticky-order-cta{background:#E6B84F}
+.sticky-order-cta span{color:#641412}
+.sticky-order-cta a{background:#8F1D1B;color:#FFF5E5}
+.nav-order,.hero-button,.yellow-button{background:#E6B84F;color:#641412}
+@media(max-width:680px){.home-nav{background:#FFF9EF}}
